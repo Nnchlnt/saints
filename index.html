@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SAINTS CULT | Clothing Brand</title>
+  <!-- Prevents zoom issues on mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Poppins:wght@300;400;600;700&display=swap">
+  <style>
+    :root {
+      --red: #e3342f;
+      --red-glow: rgba(227, 52, 47, 0.35);
+      --red-hover: #ff4742;
+      --blue: #3490dc;
+      --black: #09090c;
+      --surface: #14141a;
+      --surface-glass: rgba(20, 20, 26, 0.7);
+      --white: #ffffff;
+      --text-muted: #a0a0b0;
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --transition: 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: 'Poppins', sans-serif; background: var(--black); color: var(--white); overflow-x: hidden; line-height: 1.6; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Outfit', sans-serif; line-height: 1.2; }
+    
+    /* Layout Utilites */
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    
+    /* Navbar */
+    .navbar {
+      position: fixed; width: 100%; top: 0; left: 0; z-index: 100;
+      background: var(--surface-glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--glass-border); transition: var(--transition);
+    }
+    .navbar .container { display: flex; justify-content: space-between; align-items: center; min-height: 80px; }
+    .logo-img { height: clamp(40px, 6vw, 55px); width: auto; }
+    
+    /* Desktop Nav */
+    .nav-links { list-style: none; display: flex; gap: 2rem; align-items: center; }
+    .nav-links li a {
+      color: var(--white); text-decoration: none; font-size: 1rem; font-weight: 400;
+      padding: 0.5rem; transition: var(--transition); position: relative;
+    }
+    .nav-links li a::after {
+      content: ''; position: absolute; bottom: 0; left: 0; width: 0%; height: 2px;
+      background: var(--red); transition: var(--transition);
+    }
+    .nav-links li a:hover::after, .nav-links li a.active-link::after { width: 100%; }
+    .nav-links li a:hover, .nav-links li a.active-link { color: var(--red); }
+    
+    /* Mobile Menu Icon */
+    .menu-icon {
+      display: none; width: 30px; height: 20px; position: relative; cursor: pointer; z-index: 110;
+    }
+    .menu-icon span {
+      display: block; position: absolute; height: 2px; width: 100%; background: var(--white);
+      border-radius: 9px; opacity: 1; left: 0; transform: rotate(0deg); transition: var(--transition);
+    }
+    .menu-icon span:nth-child(1) { top: 0px; }
+    .menu-icon span:nth-child(2) { top: 9px; width: 80%; }
+    .menu-icon span:nth-child(3) { top: 18px; }
+    .menu-icon.open span:nth-child(1) { top: 9px; transform: rotate(135deg); width: 100%; }
+    .menu-icon.open span:nth-child(2) { opacity: 0; left: -60px; }
+    .menu-icon.open span:nth-child(3) { top: 9px; transform: rotate(-135deg); width: 100%; }
+    
+    /* Mobile Nav Drawer */
+    .mobile-menu {
+      position: fixed; top: 0; right: -100%; width: 100%; height: 100vh;
+      background: var(--black); z-index: 105; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; transition: var(--transition);
+      box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+    }
+    .mobile-menu.open { right: 0; }
+    .mobile-nav-links { list-style: none; text-align: center; }
+    .mobile-nav-links li { margin: 1.5rem 0; opacity: 0; transform: translateY(20px); transition: var(--transition); }
+    .mobile-menu.open .mobile-nav-links li { opacity: 1; transform: translateY(0); }
+    .mobile-menu.open .mobile-nav-links li:nth-child(1) { transition-delay: 0.1s; }
+    .mobile-menu.open .mobile-nav-links li:nth-child(2) { transition-delay: 0.2s; }
+    .mobile-menu.open .mobile-nav-links li:nth-child(3) { transition-delay: 0.3s; }
+    .mobile-menu.open .mobile-nav-links li:nth-child(4) { transition-delay: 0.4s; }
+    .mobile-nav-links a {
+      font-family: 'Outfit', sans-serif; font-size: 2.5rem; font-weight: 800; color: var(--white);
+      text-decoration: none; text-transform: uppercase; letter-spacing: 2px;
+    }
+    .mobile-nav-links a:hover { color: var(--red); }
+    
+    /* Cart Button (Nav) */
+    .cart-btn-wrapper { position: relative; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; }
+    .cart-icon { width: 24px; height: 24px; fill: var(--white); }
+    .cart-badge {
+      position: absolute; top: -5px; right: -10px; background: var(--red); color: var(--white);
+      font-size: 0.75rem; font-weight: 700; width: 20px; height: 20px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 0 10px var(--red-glow);
+    }
+    
+    /* Typography Utilities */
+    .text-center { text-align: center; }
+    .section-title { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; margin-bottom: 2rem; text-transform: uppercase; letter-spacing: 2px; }
+    .section-title span { color: var(--red); }
+    
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      background: var(--red); color: var(--white); border: none; padding: 1rem 2.5rem; border-radius: 50px;
+      font-size: 1.1rem; font-weight: 600; cursor: pointer; text-decoration: none;
+      transition: var(--transition); outline: none; box-shadow: 0 8px 24px var(--red-glow);
+    }
+    .btn:hover:not(:disabled) { background: var(--red-hover); transform: translateY(-3px); box-shadow: 0 12px 32px rgba(255, 71, 66, 0.5); }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+    .btn-outline { background: transparent; border: 2px solid var(--white); box-shadow: none; }
+    .btn-outline:hover { background: var(--white); color: var(--black); }
+    
+    /* Hero Section */
+    .hero {
+      position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 120px 0 60px; overflow: hidden; background: radial-gradient(circle at center, #1b1b24 0%, var(--black) 100%);
+    }
+    .hero::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDUiLz4KPC9zdmc+');
+      opacity: 0.5; z-index: 1; pointer-events: none;
+    }
+    .hero .container { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .hero-logo { width: clamp(200px, 45vw, 400px); margin-bottom: 2rem; filter: drop-shadow(0 0 30px rgba(255,255,255,0.1)); animation: float 6s ease-in-out infinite; }
+    @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
+    .hero h1 { font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 800; letter-spacing: 4px; margin-bottom: 1rem; text-transform: uppercase; line-height: 1; }
+    .hero p { font-size: clamp(1.1rem, 2.5vw, 1.5rem); color: var(--text-muted); margin-bottom: 2.5rem; max-width: 600px; }
+    
+    /* About Section */
+    .about { padding: 100px 0; background: var(--black); }
+    .about-grid { display: grid; grid-template-columns: 1fr; gap: 4rem; align-items: center; }
+    .about-content h2 { margin-bottom: 1.5rem; }
+    .about-content p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+    .about-content .highlight { color: var(--white); font-weight: 600; font-size: 1.25rem; display: block; margin-top: 2rem; border-left: 4px solid var(--red); padding-left: 1rem; }
+    
+    /* Shop Section */
+    .shop { padding: 100px 0; background: var(--surface); position: relative; }
+    .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2.5rem; padding-top: 2rem; }
+    .product-card {
+      background: var(--black); border-radius: 24px; padding: 1.5rem;
+      border: 1px solid var(--glass-border); transition: var(--transition);
+      position: relative; display: flex; flex-direction: column; height: 100%;
+    }
+    .product-card:hover { transform: translateY(-10px); border-color: rgba(227, 52, 47, 0.4); box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+    .product-img-wrapper {
+      width: 100%; aspect-ratio: 1/1; background: var(--white); border-radius: 16px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;
+      overflow: hidden; position: relative;
+    }
+    .product-img-wrapper img { width: 90%; height: 90%; object-fit: contain; transition: transform 0.5s ease; }
+    .product-card:hover .product-img-wrapper img { transform: scale(1.08) rotate(-2deg); }
+    .product-info { flex-grow: 1; display: flex; flex-direction: column; }
+    .product-info h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .product-info p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; flex-grow: 1; }
+    .product-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; }
+    .product-price { font-size: 1.4rem; font-weight: 700; color: var(--white); font-family: 'Outfit', sans-serif; }
+    .add-cart-btn {
+      background: var(--surface); color: var(--white); width: 45px; height: 45px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; border: 1px solid var(--glass-border);
+      cursor: pointer; transition: var(--transition); outline: none;
+    }
+    .product-card:hover .add-cart-btn { background: var(--red); border-color: var(--red); box-shadow: 0 0 15px var(--red-glow); }
+    
+    /* Contact / Footer */
+    .contact { padding: 100px 0 60px; background: var(--black); text-align: center; }
+    .whatsapp-card {
+      background: linear-gradient(135deg, rgba(37,211,102,0.1), rgba(18,140,126,0.1));
+      border: 1px solid rgba(37,211,102,0.2); border-radius: 30px; padding: 4rem 2rem;
+      max-width: 800px; margin: 0 auto;
+    }
+    .whatsapp-card h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 1rem; }
+    .whatsapp-btn {
+      display: inline-flex; align-items: center; gap: 0.8rem; background: #25D366; color: #fff;
+      padding: 1.2rem 3rem; border-radius: 50px; font-size: 1.2rem; font-weight: 700;
+      text-decoration: none; margin-top: 2rem; transition: var(--transition);
+      box-shadow: 0 10px 25px rgba(37,211,102,0.3);
+    }
+    .whatsapp-btn:hover { background: #1ebd5c; transform: translateY(-3px); box-shadow: 0 15px 35px rgba(37,211,102,0.4); }
+    
+    footer { border-top: 1px solid var(--glass-border); padding: 3rem 0; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
+    
+    /* Cart Drawer (Mobile & Desktop) */
+    .cart-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px); z-index: 1000; opacity: 0; pointer-events: none; transition: var(--transition);
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+    .cart-drawer {
+      position: fixed; top: 0; right: -100%; width: 100%; max-width: 450px; height: 100vh;
+      background: var(--surface); z-index: 1001; box-shadow: -10px 0 40px rgba(0,0,0,0.8);
+      display: flex; flex-direction: column; transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+      border-left: 1px solid var(--glass-border);
+    }
+    .cart-drawer.open { transform: translateX(-100%); }
+    .cart-header { padding: 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); }
+    .cart-header h3 { font-size: 1.5rem; }
+    .close-cart { background: transparent; border: none; color: var(--text-muted); font-size: 2rem; cursor: pointer; transition: color 0.2s; line-height: 1; padding: 0.5rem; }
+    .close-cart:hover { color: var(--red); }
+    
+    .cart-items { flex-grow: 1; overflow-y: auto; padding: 1.5rem; }
+    .cart-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; background: var(--black); padding: 1rem; border-radius: 16px; border: 1px solid var(--glass-border); }
+    .cart-item-img { width: 70px; height: 70px; background: var(--white); border-radius: 8px; padding: 0.2rem; object-fit: contain; }
+    .cart-item-info { flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .cart-item-title { font-weight: 600; font-size: 1rem; font-family: 'Outfit'; }
+    .cart-item-price { color: var(--red); font-weight: 700; }
+    .cart-item-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; }
+    .qty-control { display: flex; align-items: center; gap: 0.5rem; background: var(--surface); border-radius: 8px; padding: 0.2rem 0.5rem; }
+    .qty-btn { background: transparent; border: none; color: var(--white); cursor: pointer; font-size: 1.2rem; }
+    .remove-btn { background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 0.9rem; text-decoration: underline; }
+    .remove-btn:hover { color: var(--red); }
+    .empty-cart-msg { text-align: center; color: var(--text-muted); margin-top: 3rem; font-size: 1.1rem; }
+    
+    .cart-footer { padding: 1.5rem; border-top: 1px solid var(--glass-border); background: var(--black); }
+    .cart-total-row { display: flex; justify-content: space-between; margin-bottom: 1.5rem; font-size: 1.2rem; font-weight: 700; font-family: 'Outfit'; }
+    .checkout-btn { width: 100%; border-radius: 16px; font-size: 1.2rem; padding: 1.2rem; }
+    
+    /* Animations on Scroll */
+    .fade-up { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    
+    /* Spinner */
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    .spin { animation: spin 1s linear infinite; }
+
+    /* Media Queries */
+    @media (min-width: 768px) {
+      .about-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .menu-icon { display: block; }
+      .hero { padding: 100px 0 40px; }
+      .cart-drawer { max-width: 100%; right: -100vw; } /* Full width on tiny screens */
+      .cart-drawer.open { transform: translateX(-100vw); }
+    }
+    
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--surface); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+    ::selection { background: var(--red); color: var(--white); }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#home">
+        <img src="images/Saint Cult with angel and cross.png" alt="Saints Cult Logo" class="logo-img">
+      </a>
+      
+      <!-- Desktop Links -->
+      <ul class="nav-links">
+        <li><a href="#home" class="active-link">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      
+      <div>
+        <div class="cart-btn-wrapper" id="cart-toggle">
+          <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="cart-count">0</span>
+        </div>
+        <div class="menu-icon" id="menu-icon" style="margin-left: 1.5rem; display: inline-block;">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Drawer -->
+  <div class="mobile-menu" id="mobile-menu">
+    <ul class="mobile-nav-links">
+      <li><a href="#home" class="mobile-link">Home</a></li>
+      <li><a href="#about" class="mobile-link">About</a></li>
+      <li><a href="#shop" class="mobile-link">Shop</a></li>
+      <li><a href="#contact" class="mobile-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container fade-up">
+      <img src="images/ChatGPT Image Mar 12, 2026, 04_19_39 PM.png" alt="Saints Cult Graphic" class="hero-logo">
+      <h1>Saints Cult</h1>
+      <p>Built for individuals who refuse to follow the crowd. We represent strength, purpose, and identity.</p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="#shop" class="btn">Shop Collection</a>
+        <a href="#about" class="btn btn-outline">Our Story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="container about-grid fade-up">
+      <div class="about-content">
+        <h2 class="section-title">The <span>Movement</span></h2>
+        <p><b>SAINT CULT</b> is more than a clothing brand — it is a movement. Built for individuals who refuse to follow the crowd, SAINT CULT represents strength, purpose, and identity.</p>
+        <p>Our designs combine powerful symbolism, bold street aesthetics, and premium quality materials to create clothing that stands out in every environment.</p>
+        <span class="highlight">Wear the symbol. Join the movement. Live Legendary.</span>
+      </div>
+      <div class="about-content">
+        <h2 class="section-title">Our <span>Vision</span></h2>
+        <p>Founded with one vision — to create a brand that represents strength, identity, and purpose in modern streetwear culture.</p>
+        <p>Inspired by symbolism, faith, rebellion, and urban fashion, SAINT CULT blends bold designs with premium craftsmanship to deliver clothing that speaks without words.</p>
+        <span class="highlight" style="border-color: var(--white);">It is identity. It is belief. It is a movement.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop Section -->
+  <section class="shop" id="shop">
+    <div class="container">
+      <div class="text-center fade-up">
+        <h2 class="section-title">Latest <span>Drops</span></h2>
+        <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto 2rem;">Exclusive pieces designed to make a statement. Limited quantities available.</p>
+      </div>
+      <div class="products fade-up" id="products-container">
+        <!-- Products injected via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <div class="container fade-up">
+      <div class="whatsapp-card">
+        <h2>Join The Cult</h2>
+        <p style="font-size: 1.15rem; color: var(--text-muted);">Have questions or want to place a custom order? Reach out to us directly.</p>
+        <a class="whatsapp-btn" href="https://wa.link/ym72py" target="_blank">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+        </svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 SAINTS CULT. All Rights Reserved. Live Legendary.</p>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header" id="cart-header">
+      <h3 id="cart-title">Your Cart</h3>
+      <button class="close-cart" id="close-cart">&times;</button>
+    </div>
+    
+    <!-- Cart Items View -->
+    <div id="cart-view" style="display: flex; flex-direction: column; height: 100%;">
+      <div class="cart-items" id="cart-items">
+        <!-- Cart Items Injected Here -->
+      </div>
+      <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total:</span>
+        <span id="cart-total">GHS 0</span>
+      </div>
+      <button class="btn checkout-btn" id="checkout-btn">Proceed to Checkout</button>
+    </div>
+    </div>
+
+    <!-- Checkout Form View -->
+    <div id="checkout-view" style="display: none; flex-direction: column; height: 100%; padding: 1.5rem; overflow-y: auto;">
+      <h4 style="font-size: 1.2rem; margin-bottom: 1rem;">Payment Details</h4>
+      
+      <div style="margin-bottom: 1rem;">
+        <label style="display:block; font-size:0.9rem; color:var(--text-muted); margin-bottom:0.3rem;">Full Name</label>
+        <input type="text" id="chk-name" placeholder="John Doe" style="width:100%; padding:0.8rem; border-radius:8px; border:1px solid var(--glass-border); background:var(--black); color:var(--white); outline:none;">
+      </div>
+      <div style="margin-bottom: 1rem;">
+        <label style="display:block; font-size:0.9rem; color:var(--text-muted); margin-bottom:0.3rem;">Shipping Address</label>
+        <input type="text" id="chk-address" placeholder="123 Street, City" style="width:100%; padding:0.8rem; border-radius:8px; border:1px solid var(--glass-border); background:var(--black); color:var(--white); outline:none;">
+      </div>
+      <div style="margin-bottom: 1.5rem;">
+        <label style="display:block; font-size:0.9rem; color:var(--text-muted); margin-bottom:0.3rem;">Card Details</label>
+        <div style="display:flex; border:1px solid var(--glass-border); border-radius:8px; background:var(--black); overflow:hidden;">
+          <input type="text" placeholder="Card Number" style="flex:1; padding:0.8rem; border:none; background:transparent; color:var(--white); outline:none; border-right:1px solid var(--glass-border);">
+          <input type="text" placeholder="MM/YY" style="width:70px; padding:0.8rem; border:none; background:transparent; color:var(--white); outline:none; border-right:1px solid var(--glass-border);">
+          <input type="text" placeholder="CVC" style="width:60px; padding:0.8rem; border:none; background:transparent; color:var(--white); outline:none;">
+        </div>
+      </div>
+      
+      <button class="btn checkout-btn" id="confirm-order-btn" style="width: 100%; border-radius: 12px; margin-bottom: 1rem;">Pay Now <span id="checkout-total"></span></button>
+      <button class="btn btn-outline" id="back-to-cart-btn" style="width: 100%; border-radius: 12px; border: 1px solid var(--glass-border); background: transparent;">Back to Cart</button>
+    </div>
+    
+    <!-- Success View -->
+    <div id="success-view" style="display: none; flex-direction: column; height: 100%; padding: 2rem; align-items: center; justify-content: center; text-align: center;">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 1rem;">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+      </svg>
+      <h3 style="margin-bottom: 0.5rem; font-size:1.5rem;">Order Confirmed!</h3>
+      <p style="color: var(--text-muted); margin-bottom: 2rem;">Thank you, <span id="success-name"></span>. Your order has been placed successfully.</p>
+      <button class="btn" id="close-success-btn" style="width: 100%;">Continue Shopping</button>
+    </div>
+  </div>
+
+  <script>
+    // --- Data ---
+    const products = [
+      { id: 1, name: "SAINTS CULT", description: "Premium Cult Wide Cropped.", price: 150, img: "images/SAINTS CULT.png" },
+      { id: 2, name: "SAINTS FALLEN", description: "Vibrant Fallen Saint Tee.", price: 150, img: "images/SAINTS FALLEN.png" },
+      { id: 3, name: "SAINTS LEGION", description: "Classic Cropped.", price: 150, img: "images/SAINTS LEGION.png" },
+      { id: 4, name: "SAINTS REDEMPT", description: "Redemption Fallen.", price: 150, img: "images/SAINT REDEMPT.png" },
+    ];
+
+    // --- Render Products ---
+    const productsContainer = document.getElementById("products-container");
+    productsContainer.innerHTML = products.map(prod => `
+      <div class="product-card">
+        <div class="product-img-wrapper">
+          <img src="${prod.img}" alt="${prod.name}">
+        </div>
+        <div class="product-info">
+          <h3>${prod.name}</h3>
+          <p>${prod.description}</p>
+          <div class="product-bottom">
+            <span class="product-price">GHS ${prod.price}</span>
+            <button class="add-cart-btn" data-id="${prod.id}" type="button" aria-label="Add to cart">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" pointer-events="none"><path d="M12 5v14m-7-7h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    // --- Cart System & Logic ---
+    let cart = [];
+    const cartToggle = document.getElementById('cart-toggle');
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartOverlay = document.getElementById('cart-overlay');
+    const closeCartBtn = document.getElementById('close-cart');
+    
+    // Views
+    const cartView = document.getElementById('cart-view');
+    const checkoutView = document.getElementById('checkout-view');
+    const successView = document.getElementById('success-view');
+    const cartTitle = document.getElementById('cart-title');
+
+    // Cart elements
+    const cartItemsEl = document.getElementById('cart-items');
+    const cartTotalEl = document.getElementById('cart-total');
+    const cartCountEl = document.getElementById('cart-count');
+    const checkoutBtn = document.getElementById('checkout-btn');
+    
+    // Checkout form elements
+    const backToCartBtn = document.getElementById('back-to-cart-btn');
+    const confirmOrderBtn = document.getElementById('confirm-order-btn');
+    const checkoutTotalEl = document.getElementById('checkout-total');
+    const closeSuccessBtn = document.getElementById('close-success-btn');
+
+    function toggleCart(show) {
+      if(show) {
+        cartDrawer.classList.add('open');
+        cartOverlay.classList.add('open');
+        document.body.style.overflow = 'hidden'; 
+        showView('cart');
+      } else {
+        cartDrawer.classList.remove('open');
+        cartOverlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function showView(viewName) {
+      cartView.style.display = 'none';
+      checkoutView.style.display = 'none';
+      successView.style.display = 'none';
+
+      if (viewName === 'cart') {
+        cartView.style.display = 'flex';
+        cartTitle.textContent = 'Your Cart';
+      } else if (viewName === 'checkout') {
+        checkoutView.style.display = 'flex';
+        cartTitle.textContent = 'Checkout';
+      } else if (viewName === 'success') {
+        successView.style.display = 'flex';
+        cartTitle.textContent = '';
+      }
+    }
+
+    cartToggle.addEventListener('click', () => toggleCart(true));
+    closeCartBtn.addEventListener('click', () => toggleCart(false));
+    cartOverlay.addEventListener('click', () => toggleCart(false));
+
+    function renderCart() {
+      if(cart.length === 0) {
+        cartItemsEl.innerHTML = '<div class="empty-cart-msg">Your cart is currently empty.</div>';
+        checkoutBtn.disabled = true;
+      } else {
+        checkoutBtn.disabled = false;
+        cartItemsEl.innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <img src="${item.img}" class="cart-item-img" alt="${item.name}">
+            <div class="cart-item-info">
+              <div class="cart-item-title">${item.name}</div>
+              <div class="cart-item-price">GHS ${item.price}</div>
+              <div class="cart-item-controls">
+                <div class="qty-control">
+                  <button class="qty-btn" type="button" onclick="updateQty(${item.id}, -1)">-</button>
+                  <span>${item.qty}</span>
+                  <button class="qty-btn" type="button" onclick="updateQty(${item.id}, 1)">+</button>
+                </div>
+                <button class="remove-btn" type="button" onclick="removeFromCart(${item.id})">Remove</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const total = cart.reduce((sum, curr) => sum + (curr.price * curr.qty), 0);
+      const count = cart.reduce((sum, curr) => sum + curr.qty, 0);
+      
+      cartTotalEl.textContent = `GHS ${total}`;
+      checkoutTotalEl.textContent = `(GHS ${total})`;
+      cartCountEl.textContent = count;
+      
+      // Animation pop on badge
+      cartCountEl.style.transform = 'scale(1.3)';
+      setTimeout(() => cartCountEl.style.transform = 'scale(1)', 200);
+    }
+
+    window.updateQty = function(id, change) {
+      const item = cart.find(p => p.id === id);
+      if(item) {
+        item.qty += change;
+        if(item.qty <= 0) {
+          removeFromCart(id);
+        } else {
+          renderCart();
+        }
+      }
+    }
+
+    window.removeFromCart = function(id) {
+      cart = cart.filter(item => item.id !== id);
+      renderCart();
+    }
+
+    // Fixed Add to Cart Logic
+    document.addEventListener('click', function(e) {
+      const btn = e.target.closest('.add-cart-btn');
+      if(btn) {
+        const id = Number(btn.dataset.id);
+        const prod = products.find(p => p.id === id);
+        if(prod) {
+          const item = cart.find(p => p.id === prod.id);
+          if(item) item.qty++;
+          else cart.push({...prod, qty: 1});
+          
+          renderCart();
+          toggleCart(true); 
+        }
+      }
+    });
+
+    // View Switching
+    checkoutBtn.addEventListener('click', () => {
+      if(cart.length > 0) showView('checkout');
+    });
+
+    backToCartBtn.addEventListener('click', () => {
+      showView('cart');
+    });
+
+    // Payment / WhatsApp Order Generation
+    confirmOrderBtn.addEventListener('click', () => {
+      const name = document.getElementById('chk-name').value.trim();
+      const address = document.getElementById('chk-address').value.trim();
+      
+      if(!name || !address) {
+        alert("Please enter your name and shipping address!");
+        return;
+      }
+
+      confirmOrderBtn.innerHTML = 'Connecting to WhatsApp... <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="spin"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"></path></svg>';
+      
+      // Build WhatsApp Message
+      const total = cart.reduce((sum, curr) => sum + (curr.price * curr.qty), 0);
+      let orderText = `*NEW ORDER - SAINTS CULT* 🏴\n\n`;
+      orderText += `*Name:* ${name}\n`;
+      orderText += `*Address:* ${address}\n\n`;
+      orderText += `*Order Details:*\n`;
+      
+      cart.forEach(item => {
+        orderText += `- ${item.qty}x ${item.name} (GHS ${item.price})\n`;
+      });
+      
+      orderText += `\n*Total Amount:* GHS ${total}\n\n`;
+      orderText += `Please confirm my order and send payment details.`;
+      
+      const encodedMessage = encodeURIComponent(orderText);
+      // Ensure the phone number matches the wa.link/ym72py account if known, but if not, user can use their wa.me URL
+      // For now we'll just redirect to their existing WA link logic or api.whatsapp.com
+      const whatsappUrl = `https://api.whatsapp.com/send?text=${encodedMessage}`;
+      
+      setTimeout(() => {
+        document.getElementById('success-name').textContent = name;
+        showView('success');
+        confirmOrderBtn.innerHTML = 'Pay Now <span id="checkout-total"></span>';
+        
+        // Open WhatsApp in a new tab
+        window.open(whatsappUrl, '_blank');
+        
+        // Clear Cart
+        cart = [];
+        renderCart();
+      }, 1000);
+    });
+
+    closeSuccessBtn.addEventListener('click', () => {
+      toggleCart(false);
+    });
+
+    // Initial render
+    renderCart();
+
+    // --- Mobile Menu ---
+    const menuIcon = document.getElementById('menu-icon');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+    const isMobile = () => window.innerWidth <= 768;
+
+    menuIcon.addEventListener('click', () => {
+      if (!isMobile()) return;
+      menuIcon.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        menuIcon.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // --- Scroll Animations ---
+    const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
